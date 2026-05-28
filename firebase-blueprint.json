@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "SyncState": {
+      "title": "Cloud Sync State",
+      "description": "User's synchronized pantry, favorites, and shopping lists",
+      "type": "object",
+      "properties": {
+        "pantry": {
+          "type": "array",
+          "description": "List of pantry ingredient names"
+        },
+        "shoppingItems": {
+          "type": "array",
+          "description": "List of shopping items"
+        },
+        "savedRecipes": {
+          "type": "array",
+          "description": "List of saved recipe objects"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["pantry", "shoppingItems", "savedRecipes", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/{syncId}": {
+      "schema": "SyncState",
+      "description": "Synced pantry and recipe state document for the user"
+    }
+  }
+}

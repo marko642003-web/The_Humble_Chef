@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerified(userId) {
+      return isOwner(userId) && (request.auth.token.email_verified == true);
+    }
+
+    match /users/{userId}/private/{syncId} {
+      allow read, delete: if isOwner(userId);
+      
+      allow create: if isVerified(userId) 
+        && isValidId(syncId)
+        && request.resource.data.pantry is list
+        && request.resource.data.shoppingItems is list
+        && request.resource.data.savedRecipes is list
+        && request.resource.data.updatedAt == request.time;
+        
+      allow update: if isVerified(userId)
+        && request.resource.data.pantry is list
+        && request.resource.data.shoppingItems is list
+        && request.resource.data.savedRecipes is list
+        && request.resource.data.updatedAt == request.time;
+    }
+  }
+}

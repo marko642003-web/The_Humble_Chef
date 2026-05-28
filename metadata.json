@@ -1,0 +1,6 @@
+{
+  "name": "The Humble Chef",
+  "description": "Enter the ingredients you have on hand and instantly get customized recipe recommendations and cooking instructions using Gemini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

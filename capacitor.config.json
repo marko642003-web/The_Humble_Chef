@@ -1,0 +1,6 @@
+{
+  "appId": "com.thehumblechef.app",
+  "appName": "The Humble Chef",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}
